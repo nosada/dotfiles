@@ -1,5 +1,4 @@
-
-MOUNT_POINT="${HOME}/Downloads"
+#!/usr/bin/env bash
 
 function create_ramdisk() {
 	DISK_SIZE_IN_GIB=$1
@@ -32,10 +31,15 @@ if [[ "$(uname -s)" != "Darwin" ]]; then
 	exit 1
 fi
 
-if [[ $# -eq 1 && "$1" =~ ^[0-9]+$ ]]; then
-	DISK_SIZE_IN_GIB="$1"
-else
-	echo "usage: $0 SIZE_IN_GiB" > /dev/stderr
+if [ $# -eq 2 ]; then
+	if test -d "$1" && [[ "$2" =~ ^[0-9]+$ ]]; then
+		MOUNT_POINT="$1"
+		DISK_SIZE_IN_GIB="$2"
+	fi
+fi
+
+if [[ "$MOUNT_POINT" == "" ]] || [[ "$DISK_SIZE_IN_GIB" == "" ]]; then
+	echo "usage: $0 MOUNT_POINT SIZE_IN_GiB" > /dev/stderr
 	exit 1
 fi
 
