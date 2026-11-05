@@ -5,25 +5,33 @@ function create_ramdisk() {
 	SECTORS_PER_GIB=2097152 # 2**20
 	DISK_SIZE_IN_SECTORS=$((DISK_SIZE_IN_GIB * SECTORS_PER_GIB))
 
-	RAMDISK=$(diskutil image attach --noMount "ram://$DISK_SIZE_IN_SECTORS" | awk 'NR == 1 { print $1 }')
+	local ramdisk
+	ramdisk=$(diskutil image attach --noMount "ram://$DISK_SIZE_IN_SECTORS" | awk 'NR == 1 { print $1 }')
 
-	if [[ -z "$RAMDISK" ]]; then
+	if [[ -z "$ramdisk" ]]; then
 		echo "Failed to create ramdisk." > /dev/stderr
 		exit 1
 	fi
+
+	echo "$ramdisk"
 }
 
 function create_filesystem() {
-	APFS_VOLUME=$(
-		diskutil apfs create "$RAMDISK" "Downloads" |
+	VOLUME_NAME=$(basename "$1")
+
+	local apfs_volume
+	apfs_volume=$(
+		diskutil apfs create "$RAMDISK" "$VOLUME_NAME" |
 		awk '/Disk from APFS operation:/ { print $NF }' |
 		tail -1
 	)
 
-	if [[ -z "$APFS_VOLUME" ]]; then
+	if [[ -z "$apfs_volume" ]]; then
 		echo "Failed to find APFS volume." >&2
 		exit 1
 	fi
+
+	echo "$apfs_volume"
 }
 
 if [[ "$(uname -s)" != "Darwin" ]]; then
@@ -49,11 +57,11 @@ if mount | grep -Fq "on $MOUNT_POINT "; then
 fi
 
 echo "Create $DISK_SIZE_IN_GIB GiB ramdisk."
-create_ramdisk "$DISK_SIZE_IN_GIB"
+RAMDISK=$(create_ramdisk "$DISK_SIZE_IN_GIB")
 echo "Ramdisk $RAMDISK created."
 
 echo "Create APFS on ramdisk $RAMDISK."
-create_filesystem
+APFS_VOLUME=$(create_filesystem "$MOUNT_POINT")
 echo "APFS volume $APFS_VOLUME created."
 
 diskutil unmount "$APFS_VOLUME"
