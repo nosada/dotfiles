@@ -22,19 +22,15 @@ end
 
 function load_ssh_keys
 	set BASEDIR "$HOME/.ssh"
-	for SUBDIR in (ls -l "$BASEDIR/" | grep -E '^[dl]' | awk '{print $8}' | sed -e 's/\///g')
-		set SSH_DIR "$BASEDIR/$SUBDIR"
-		report "Load SSH keys in $SSH_DIR"
-		for KEY in (ls $SSH_DIR | grep id_ | grep -v '.pub')
-			set SSH_KEY "$SSH_DIR/$KEY"
-			if ssh-add -l | grep (ssh-keygen -lf "$SSH_KEY" | awk '{print $2}') > /dev/null
-				echo "Key $SSH_KEY already loaded. Skipping"
-			else
-				read -l -P "Load '$SSH_KEY'? [y/N] " CONFIRM
-				switch $CONFIRM
-					case Y y
-						ssh-add "$SSH_KEY"
-				end
+	for SSH_KEY in (find "$BASEDIR" -name 'id_*')
+		report "Load SSH key $SSH_KEY"
+		if ssh-add -l | grep (ssh-keygen -lf "$SSH_KEY" | awk '{print $2}') > /dev/null
+			echo "Key $SSH_KEY already loaded. Skipping"
+		else
+			read -l -P "Load '$SSH_KEY'? [y/N] " CONFIRM
+			switch $CONFIRM
+				case Y y
+					ssh-add "$SSH_KEY"
 			end
 		end
 	end
