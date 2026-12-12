@@ -22,7 +22,7 @@ end
 
 function load_ssh_keys
 	set BASEDIR "$HOME/.ssh"
-	for SSH_KEY in (find "$BASEDIR" -name 'id_*' | grep -v '.pub')
+	for SSH_KEY in (find -L "$BASEDIR" -name 'id_*' | grep -v '.pub')
 		report "Load SSH key $SSH_KEY"
 		if ssh-add -l | grep (ssh-keygen -lf "$SSH_KEY" | awk '{print $2}') > /dev/null
 			echo "Key $SSH_KEY already loaded. Skipping"
