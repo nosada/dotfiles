@@ -37,15 +37,11 @@ function set_up_fish_shell() {
 	[ -e "${FISH_DIR}/config.fish" ] && rm -f "${FISH_DIR}/config.fish"
 	ln -s "${DOTFILES_DIR}/fish/config.fish" "${FISH_DIR}/config.fish"
 
-	[ -e "${FISH_DIR}/fishfile" ] && rm -f "${FISH_DIR}/fishfile"
-	ln -s "${DOTFILES_DIR}/fish/fishfile" "${FISH_DIR}/fishfile"
-	[ ! -e "${FISH_DIR}/fishfile" ] && exit 2
+	[ -e "${FISH_DIR}/fish_plugins" ] && rm -f "${FISH_DIR}/fish_plugins"
+	ln -s "${DOTFILES_DIR}/fish/fish_plugins" "${FISH_DIR}/fish_plugins"
+	[ ! -e "${FISH_DIR}/fish_plugins" ] && exit 2
 
-	curl https://git.io/fisher --create-dirs -sSLo "${FISH_FUNCTIONS_DIR}/fisher.fish"
-	[ ! -e "${FISH_FUNCTIONS_DIR}/fisher.fish" ] && exit 2
-	while read -r plugin; do
-		fish -c "fisher install \"$plugin\""
-	done < "${FISH_DIR}/fishfile"
+	curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | fish -c 'source; and fisher update'
 
 	[ ! -h "${FISH_FUNCTIONS_DIR}/ls.fish" ] && ln -s "${DOTFILES_DIR}/fish/ls.fish" "${FISH_FUNCTIONS_DIR}/ls.fish"
 	[ ! -e "${FISH_FUNCTIONS_DIR}/ls.fish" ] && exit 2

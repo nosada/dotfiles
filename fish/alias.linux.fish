@@ -1,12 +1,10 @@
-# vim:set ts=2 sw=2 et:
-
 # definition of new alias
-alias C='xsel --input --clipboard'
-alias open='xdg-open'
+abbr -a -- C 'xsel --input --clipboard'
+abbr -a -- open 'xdg-open'
 
 # shortened systemd-relate utilities
-alias s='systemctl'
-alias m='machinectl'
-alias r='resolvectl'
-alias j='journalctl'
-alias n='networkctl'
+abbr -a -- s 'systemctl'
+abbr -a -- m 'machinectl'
+abbr -a -- r 'resolvectl'
+abbr -a -- j 'journalctl'
+abbr -a -- n 'networkctl'

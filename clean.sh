@@ -25,8 +25,8 @@ function remove_fish_shell_config () {
 
 	rm -f "${FISH_DIR}/config.fish"
 	[ -e "${FISH_DIR}/config.fish" ] && exit 17
-	rm -f "${FISH_DIR}/fishfile"
-	[ -e "${FISH_DIR}/fishfile" ] && exit 17
+	rm -f "${FISH_DIR}/fish_plugins"
+	[ -e "${FISH_DIR}/fish_plugins" ] && exit 17
 
 	rm -f "${FISH_FUNCTIONS_DIR}/fisher.fish"
 	[ -e "${FISH_FUNCTIONS_DIR}/fisher.fish" ] && exit 17

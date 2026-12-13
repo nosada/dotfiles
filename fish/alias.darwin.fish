@@ -1,8 +1,6 @@
-# vim:set ts=2 sw=2 et:
-
 # replacement of commands
-alias sudoedit='env EDITOR=nvim sudo -e'
-alias ls='gls -G --color=auto --group-directories-first'
+abbr -a -- sudoedit 'env EDITOR=nvim sudo -e'
+abbr -a -- ls 'gls -G --color=auto --group-directories-first'
 
 # definition of new alias
-alias C='pbcopy'
+abbr -a -- C 'pbcopy'

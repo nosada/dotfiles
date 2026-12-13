@@ -1,36 +1,34 @@
-# vim:set ts=2 sw=2 et:
-
 # replacement of commands
-alias vim='nvim'
-alias diff='colordiff'
+abbr -a -- vim 'nvim'
+abbr -a -- diff 'colordiff'
 
 # abbreviation for git command
-alias ga='git add'
-alias gaa='git add -A'
-alias gl='git log'
-alias glg='git log --graph'
-alias glgo='git log --graph --oneline'
-alias gd='git diff'
-alias gp='git pull -p'
-alias gc='git checkout'
-alias gch='git cherry-pick'
-alias gcl='git clone'
-alias gcv='git commit -v'
-alias gf='git fetch'
-alias gm='git merge'
-alias gs='git status'
-alias gt='git stash'
-alias gb='git branch'
-alias gr='git remote -v'
-alias gpcb='git push -u origin HEAD'  # Git Push Current Branch
-alias gw='git wt'
+abbr -a -- ga 'git add'
+abbr -a -- gaa 'git add -A'
+abbr -a -- gl 'git log'
+abbr -a -- glg 'git log --graph'
+abbr -a -- glgo 'git log --graph --oneline'
+abbr -a -- gd 'git diff'
+abbr -a -- gp 'git pull -p'
+abbr -a -- gc 'git checkout'
+abbr -a -- gch 'git cherry-pick'
+abbr -a -- gcl 'git clone'
+abbr -a -- gcv 'git commit -v'
+abbr -a -- gf 'git fetch'
+abbr -a -- gm 'git merge'
+abbr -a -- gs 'git status'
+abbr -a -- gt 'git stash'
+abbr -a -- gb 'git branch'
+abbr -a -- gr 'git remote -v'
+abbr -a -- gpcb 'git push -u origin HEAD'  # Git Push Current Branch
+abbr -a -- gw 'git wt'
 
 # shortened activities
-alias u='cd ..'
-alias uu='cd ../..'
-alias p='pwd'
-alias l='ls -alh'
-alias h='hostname'
-alias ta='tmux attach -d'
-alias a2n="aria2c --conf-path $HOME/.config/aria2/aria2.conf"
-alias a2t="aria2c --conf-path $HOME/.config/aria2/aria2.conf.bittorrent"
+abbr -a -- u 'cd ..'
+abbr -a -- uu 'cd ../..'
+abbr -a -- p 'pwd'
+abbr -a -- l 'ls -alh'
+abbr -a -- h 'hostname'
+abbr -a -- ta 'tmux attach -d'
+abbr -a -- a2n "aria2c --conf-path $HOME/.config/aria2/aria2.conf"
+abbr -a -- a2t "aria2c --conf-path $HOME/.config/aria2/aria2.conf.bittorrent"
